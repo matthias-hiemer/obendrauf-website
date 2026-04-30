@@ -197,6 +197,20 @@
     100% { transform: translate(2%, -3%) scale(1.05); }
   }
   .glass-svg { position: relative; width: 100%; height: 100%; z-index: 1; cursor: pointer; }
+  .glass-img {
+    position: relative; width: 100%; height: 100%;
+    object-fit: contain; z-index: 1; cursor: pointer;
+    pointer-events: none;
+  }
+  .glass-hearts {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  }
+  .glass-heart {
+    position: absolute;
+    transition: top .55s cubic-bezier(.2,.8,.3,1.2),
+                left .55s cubic-bezier(.2,.8,.3,1.2),
+                opacity .4s, transform .55s cubic-bezier(.2,.8,.3,1.2);
+  }
   .coin {
     position: absolute; width: 28px; height: 28px; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #fde29a, var(--sun) 60%, #b48a25);
