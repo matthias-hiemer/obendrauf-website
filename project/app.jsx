@@ -75,21 +75,27 @@ function App() {
 
 // ────────────────────── Nav ──────────────────────
 function Nav() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
-    <nav className="nav">
+    <nav className={"nav" + (open ? " nav-open" : "")}>
       <div className="container nav-inner">
-        <a className="brand" href="#">
+        <a className="brand" href="#" onClick={close}>
           <img src="assets/obendrauf-logo.png" alt="Obendrauf" className="brand-logo" />
           <div className="brand-text">
             <small>Stuttgart · seit 2015</small>
           </div>
         </a>
+        <button className="nav-toggle" aria-label="Menü" aria-expanded={open}
+                onClick={() => setOpen(o => !o)}>
+          <span /><span /><span />
+        </button>
         <div className="nav-links">
-          <a href="#idee">Die Idee</a>
-          <a href="#wie">So geht's</a>
-          <a href="#partner">Geschäfte</a>
-          <a href="#mitmachen">Mitmachen</a>
-          <a href="#unterstuetzen" className="nav-cta">Unterstützen</a>
+          <a href="#idee" onClick={close}>Die Idee</a>
+          <a href="#wie" onClick={close}>So geht's</a>
+          <a href="#partner" onClick={close}>Geschäfte</a>
+          <a href="#mitmachen" onClick={close}>Mitmachen</a>
+          <a href="#unterstuetzen" className="nav-cta" onClick={close}>Unterstützen</a>
         </div>
       </div>
     </nav>);
@@ -262,7 +268,7 @@ function SectionFinanzen() {
   return (
     <section className="sec sec-cream" id="unterstuetzen">
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }} className="finance-head">
+        <div className="finance-head">
           <div>
             <div className="sec-kicker hand">Den Verein stärken</div>
             <h2 className="sec-title">Werbemittel,<br />Aktionstage,<br />echte Wirkung.</h2>
