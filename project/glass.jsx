@@ -107,9 +107,9 @@ function HeroGlass({ tone = "blue" }) {
 function Heart({ hue = 0 }) {
   // Three warm heart variants — all in brand-friendly tones
   const palettes = [
-    { fill: "#e9a48a", stroke: "#b56e52" },   // rose
-    { fill: "#f5c453", stroke: "#b48a25" },   // sun
+    { fill: "#7aaee0", stroke: "#4a86d6" },   // light blue
     { fill: "#4a86d6", stroke: "#2a5fae" },   // brand blue
+    { fill: "#2a5fae", stroke: "#1a3f7a" },   // deep blue
   ];
   const p = palettes[hue] || palettes[0];
   return (
