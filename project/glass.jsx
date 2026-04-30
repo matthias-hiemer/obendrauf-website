@@ -94,7 +94,7 @@ function HeroGlass({ tone = "blue" }) {
             transform: `translate(-50%, -50%) rotate(${c.r}deg)`,
             opacity: c.settled ? 0.75 : 0.45,
           }}>
-            <svg width="28" height="28" viewBox="-10 -10 20 20" aria-hidden="true">
+            <svg width="40" height="40" viewBox="-10 -10 20 20" aria-hidden="true">
               <Heart hue={c.hue}/>
             </svg>
           </div>
