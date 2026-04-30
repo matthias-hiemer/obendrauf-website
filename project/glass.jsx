@@ -2,9 +2,9 @@
 const { useEffect, useRef, useState } = window.React;
 
 // Drop zone (% within the jar image): horizontal x, vertical y, bottom-up stack
-const JAR_X_MIN = 32, JAR_X_MAX = 68;
-const JAR_Y_BASE = 82;  // bottom row of hearts (% from top)
-const JAR_Y_TOP = 52;   // hearts can stack up to here
+const JAR_X_MIN = 36, JAR_X_MAX = 64;
+const JAR_Y_BASE = 86;  // bottom row of hearts (% from top)
+const JAR_Y_TOP = 64;   // hearts can stack up to here (just below sticker)
 
 function HeroGlass({ tone = "blue" }) {
   const [hearts, setHearts] = useState([]);
@@ -13,8 +13,8 @@ function HeroGlass({ tone = "blue" }) {
 
   useEffect(() => {
     const seed = [
-      { x: 38, y: 80 }, { x: 50, y: 82 }, { x: 62, y: 80 },
-      { x: 44, y: 73 }, { x: 56, y: 74 }, { x: 50, y: 66 },
+      { x: 42, y: 84 }, { x: 50, y: 86 }, { x: 58, y: 84 },
+      { x: 46, y: 78 }, { x: 54, y: 79 }, { x: 50, y: 72 },
     ];
     setHearts(seed.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: true, hue: i % 3 })));
     idRef.current = seed.length;
@@ -45,7 +45,7 @@ function HeroGlass({ tone = "blue" }) {
             left: c.x + "%",
             top: c.settled ? c.y + "%" : "-10%",
             transform: `translate(-50%, -50%) rotate(${c.r}deg)`,
-            opacity: c.settled ? 1 : 0.6,
+            opacity: c.settled ? 0.75 : 0.45,
           }}>
             <svg width="28" height="28" viewBox="-10 -10 20 20" aria-hidden="true">
               <Heart hue={c.hue}/>
