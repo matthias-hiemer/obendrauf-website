@@ -36,13 +36,13 @@ function HeroGlass({ tone = "blue" }) {
       <svg className="glass-svg" viewBox="0 0 200 240" aria-hidden="true">
         <defs>
           <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#dbe9f8" stopOpacity=".35"/>
-            <stop offset="55%" stopColor="#dbe9f8" stopOpacity=".7"/>
-            <stop offset="100%" stopColor="#a8c6e8" stopOpacity=".5"/>
+            <stop offset="0%" stopColor="#ffffff" stopOpacity=".15"/>
+            <stop offset="55%" stopColor="#eef3f9" stopOpacity=".28"/>
+            <stop offset="100%" stopColor="#cdd8e6" stopOpacity=".22"/>
           </linearGradient>
           <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2a5fae" stopOpacity=".55"/>
-            <stop offset="100%" stopColor="#2a5fae" stopOpacity=".3"/>
+            <stop offset="0%" stopColor="#3a4a6a" stopOpacity=".35"/>
+            <stop offset="100%" stopColor="#3a4a6a" stopOpacity=".18"/>
           </linearGradient>
           <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#c8d0db"/>
@@ -118,11 +118,11 @@ function HeroGlass({ tone = "blue" }) {
         {/* ─── Clamp lid (Bügelverschluss) ─── */}
         <g>
           {/* glass lid */}
-          <ellipse cx="100" cy="50" rx="54" ry="6" fill="rgba(219,233,248,.85)" stroke="url(#rim)" strokeWidth="2"/>
-          {/* rubber gasket — thin red ring */}
-          <ellipse cx="100" cy="52" rx="54" ry="2.5" fill="#d9846a" opacity=".75"/>
+          <ellipse cx="100" cy="50" rx="54" ry="6" fill="rgba(238,243,249,.55)" stroke="url(#rim)" strokeWidth="2"/>
+          {/* rubber gasket — barely visible from front */}
+          <ellipse cx="100" cy="52" rx="54" ry="2" fill="#b8a89a" opacity=".35"/>
           {/* lid top */}
-          <ellipse cx="100" cy="44" rx="50" ry="5.5" fill="rgba(219,233,248,.7)" stroke="url(#rim)" strokeWidth="2"/>
+          <ellipse cx="100" cy="44" rx="50" ry="5.5" fill="rgba(238,243,249,.45)" stroke="url(#rim)" strokeWidth="2"/>
           {/* clamp wire — left arm */}
           <path d="M 38 56 Q 30 50 32 42 Q 34 36 42 36 L 100 36"
                 fill="none" stroke="url(#metal)" strokeWidth="2.2" strokeLinecap="round"/>
