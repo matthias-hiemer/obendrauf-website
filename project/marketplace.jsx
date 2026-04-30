@@ -81,6 +81,7 @@ function Marketplace() {
           );
         })}
 
+        {active && <div className="pd-backdrop" onClick={() => setActive(null)} />}
         <div className={"partner-detail" + (active ? " open" : "")}>
           {active && (
             <>

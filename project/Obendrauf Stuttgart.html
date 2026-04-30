@@ -416,8 +416,23 @@
   }
   .partner-detail .pd-close:hover { background: rgba(0,0,0,.1); }
 
+  .pd-backdrop { display: none; }
   @media (max-width: 720px) {
-    .partner-detail { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; max-height: 60%; }
+    .partner-detail {
+      position: fixed; left: 16px; right: 16px; width: auto;
+      top: auto; bottom: 16px; max-height: 85vh;
+      transform: translateY(16px); z-index: 1001;
+    }
+    .partner-detail.open { transform: translateY(0); }
+    .partner-detail .pd-close {
+      width: 40px; height: 40px; font-size: 22px; top: 12px; right: 12px;
+    }
+    .pd-backdrop {
+      display: block; position: fixed; inset: 0;
+      background: rgba(26,42,74,.45); backdrop-filter: blur(2px);
+      z-index: 1000; animation: fadeIn .2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
     .marketplace { height: 540px; }
     .bubble { width: 64px !important; height: 64px !important; }
     .bubble-initials { font-size: 20px !important; }
