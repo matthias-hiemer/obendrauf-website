@@ -115,7 +115,7 @@ function HeroGlass({ tone = "blue" }) {
           ))}
         </g>
 
-        {/* ─── Open jar mouth ─── */}
+        {/* ─── Jar mouth (open) ─── */}
         <g>
           {/* outer rim ellipse — top of the opening */}
           <ellipse cx="100" cy="50" rx="54" ry="6"
@@ -123,9 +123,33 @@ function HeroGlass({ tone = "blue" }) {
           {/* inner darker ellipse — the hollow inside */}
           <ellipse cx="100" cy="51" rx="50" ry="4.5"
                    fill="rgba(26,42,74,.08)" stroke="rgba(26,42,74,.18)" strokeWidth="1"/>
-          {/* tiny hinge anchors as a nod to the original Bügelverschluss */}
-          <circle cx="40" cy="56" r="1.6" fill="#8a96a8" opacity=".7"/>
-          <circle cx="160" cy="56" r="1.6" fill="#8a96a8" opacity=".7"/>
+        </g>
+
+        {/* ─── Open Bügelverschluss — clamp swung back, lid raised ─── */}
+        <g>
+          {/* hinge anchors on the neck */}
+          <circle cx="40" cy="56" r="2" fill="#5d6878"/>
+          <circle cx="160" cy="56" r="2" fill="#5d6878"/>
+
+          {/* left wire arm — swings up and back over the jar */}
+          <path d="M 40 56 Q 38 36 56 24 L 100 18"
+                fill="none" stroke="url(#metal)" strokeWidth="2.2" strokeLinecap="round"/>
+          {/* right wire arm */}
+          <path d="M 160 56 Q 162 36 144 24 L 100 18"
+                fill="none" stroke="url(#metal)" strokeWidth="2.2" strokeLinecap="round"/>
+
+          {/* tilted glass lid hanging from the lever */}
+          <g transform="translate(100 18) rotate(-8)">
+            <ellipse cx="0" cy="6" rx="34" ry="3.5"
+                     fill="rgba(238,243,249,.5)" stroke="url(#rim)" strokeWidth="1.5"/>
+            <ellipse cx="0" cy="2" rx="32" ry="3"
+                     fill="rgba(238,243,249,.4)" stroke="url(#rim)" strokeWidth="1.5"/>
+            {/* lever bar attaching wires to lid */}
+            <rect x="-14" y="-3" width="28" height="6" rx="1.5"
+                  fill="url(#metal)" stroke="#3a4250" strokeWidth=".5"/>
+            <circle cx="-9" cy="0" r="1" fill="#3a4250"/>
+            <circle cx="9" cy="0" r="1" fill="#3a4250"/>
+          </g>
         </g>
 
         {/* table line */}
