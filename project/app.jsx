@@ -108,7 +108,7 @@ function Hero({ showHand }) {
             ist das wahre <span className="accent">Haben</span>.
           </h1>
           <p className="hero-lede">
-            Bei deinem nächsten Kaffee, Schnitt oder Yogakurs: wirf einfach was ins Glas. Jemand anderes bekommt den 
+            Bei deinem nächsten Kaffee, Schnitt oder Yogakurs: wirf einfach was ins Glas. Jemand anderes bekommt den{" "}
             <b>Obendrauf</b>.
             Keine Almosen, kein Brimborium - Nachbarschaft auf Augenhöhe.
           </p>
