@@ -2,7 +2,7 @@
 const { useEffect, useRef, useState } = window.React;
 
 // Drop zone (% within the jar image): horizontal x, vertical y, bottom-up stack
-const JAR_X_MIN = 43, JAR_X_MAX = 71;
+const JAR_X_MIN = 41, JAR_X_MAX = 69;
 const JAR_Y_BASE = 86;  // bottom row of hearts (% from top)
 const JAR_Y_TOP = 64;   // hearts can stack up to here (just below sticker)
 
@@ -13,8 +13,8 @@ function HeroGlass({ tone = "blue" }) {
 
   useEffect(() => {
     const seed = [
-      { x: 49, y: 84 }, { x: 57, y: 86 }, { x: 65, y: 84 },
-      { x: 53, y: 78 }, { x: 61, y: 79 }, { x: 57, y: 72 },
+      { x: 47, y: 84 }, { x: 55, y: 86 }, { x: 63, y: 84 },
+      { x: 51, y: 78 }, { x: 59, y: 79 }, { x: 55, y: 72 },
     ];
     setHearts(seed.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: true, hue: i % 3 })));
     idRef.current = seed.length;
