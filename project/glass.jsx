@@ -115,27 +115,17 @@ function HeroGlass({ tone = "blue" }) {
           ))}
         </g>
 
-        {/* ─── Clamp lid (Bügelverschluss) ─── */}
+        {/* ─── Open jar mouth ─── */}
         <g>
-          {/* glass lid */}
-          <ellipse cx="100" cy="50" rx="54" ry="6" fill="rgba(238,243,249,.55)" stroke="url(#rim)" strokeWidth="2"/>
-          {/* rubber gasket — barely visible from front */}
-          <ellipse cx="100" cy="52" rx="54" ry="2" fill="#b8a89a" opacity=".35"/>
-          {/* lid top */}
-          <ellipse cx="100" cy="44" rx="50" ry="5.5" fill="rgba(238,243,249,.45)" stroke="url(#rim)" strokeWidth="2"/>
-          {/* clamp wire — left arm */}
-          <path d="M 38 56 Q 30 50 32 42 Q 34 36 42 36 L 100 36"
-                fill="none" stroke="url(#metal)" strokeWidth="2.2" strokeLinecap="round"/>
-          {/* clamp wire — right arm */}
-          <path d="M 162 56 Q 170 50 168 42 Q 166 36 158 36 L 100 36"
-                fill="none" stroke="url(#metal)" strokeWidth="2.2" strokeLinecap="round"/>
-          {/* clamp lever — top hinge */}
-          <rect x="86" y="30" width="28" height="9" rx="2" fill="url(#metal)" stroke="#3a4250" strokeWidth=".6"/>
-          <circle cx="92" cy="34.5" r="1.2" fill="#3a4250"/>
-          <circle cx="108" cy="34.5" r="1.2" fill="#3a4250"/>
-          {/* hinge anchors on the neck */}
-          <circle cx="40" cy="56" r="1.8" fill="#5d6878"/>
-          <circle cx="160" cy="56" r="1.8" fill="#5d6878"/>
+          {/* outer rim ellipse — top of the opening */}
+          <ellipse cx="100" cy="50" rx="54" ry="6"
+                   fill="none" stroke="url(#rim)" strokeWidth="2"/>
+          {/* inner darker ellipse — the hollow inside */}
+          <ellipse cx="100" cy="51" rx="50" ry="4.5"
+                   fill="rgba(26,42,74,.08)" stroke="rgba(26,42,74,.18)" strokeWidth="1"/>
+          {/* tiny hinge anchors as a nod to the original Bügelverschluss */}
+          <circle cx="40" cy="56" r="1.6" fill="#8a96a8" opacity=".7"/>
+          <circle cx="160" cy="56" r="1.6" fill="#8a96a8" opacity=".7"/>
         </g>
 
         {/* table line */}
