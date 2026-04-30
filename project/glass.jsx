@@ -6,27 +6,32 @@ const JAR_X_MIN = 41, JAR_X_MAX = 69;
 const JAR_Y_BASE = 86;  // bottom row of hearts (% from top)
 const JAR_Y_TOP = 64;   // hearts can stack up to here (just below sticker)
 
-function HeroGlass({ tone = "blue" }) {
-  const [hearts, setHearts] = useState([]);
-  const stageRef = useRef(null);
-  const idRef = useRef(0);
+const SEED_HEARTS = [
+  { x: 47, y: 84 }, { x: 55, y: 86 }, { x: 63, y: 84 },
+  { x: 51, y: 78 }, { x: 59, y: 79 }, { x: 55, y: 72 },
+];
+const SCROLL_HEART_COUNT = 14;  // additional hearts gained by scrolling through the hero
+const DROP_INTERVAL_MS = 140;
 
-  useEffect(() => {
-    const seed = [
-      { x: 47, y: 84 }, { x: 55, y: 86 }, { x: 63, y: 84 },
-      { x: 51, y: 78 }, { x: 59, y: 79 }, { x: 55, y: 72 },
-    ];
-    setHearts(seed.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: true, hue: i % 3 })));
-    idRef.current = seed.length;
-  }, []);
+function HeroGlass({ tone = "blue" }) {
+  const [hearts, setHearts] = useState(() =>
+    SEED_HEARTS.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: true, hue: i % 3 }))
+  );
+  const stageRef = useRef(null);
+  const idRef = useRef(SEED_HEARTS.length);
+  const heartCountRef = useRef(SEED_HEARTS.length);
+  const targetRef = useRef(SEED_HEARTS.length);
+  const tickingRef = useRef(false);
 
   function dropHeart() {
     const id = idRef.current++;
+    const idx = heartCountRef.current;
     const x = JAR_X_MIN + Math.random() * (JAR_X_MAX - JAR_X_MIN);
-    const stackY = Math.max(JAR_Y_TOP, JAR_Y_BASE - Math.floor(hearts.length / 5) * 4);
+    const stackY = Math.max(JAR_Y_TOP, JAR_Y_BASE - Math.floor(idx / 5) * 4);
     const y = stackY + Math.random() * 6;
     const r = -20 + Math.random() * 40;
     const hue = id % 3;
+    heartCountRef.current = idx + 1;
     setHearts(prev => [...prev, { id, x, y, r, settled: false, hue }]);
     requestAnimationFrame(() => {
       setTimeout(() => {
@@ -35,8 +40,50 @@ function HeroGlass({ tone = "blue" }) {
     });
   }
 
+  function startTick() {
+    if (tickingRef.current) return;
+    tickingRef.current = true;
+    const tick = () => {
+      if (heartCountRef.current >= targetRef.current) {
+        tickingRef.current = false;
+        return;
+      }
+      dropHeart();
+      setTimeout(tick, DROP_INTERVAL_MS);
+    };
+    tick();
+  }
+
+  // Click adds one heart on top of the current scroll-driven amount
+  function bumpHeart() {
+    targetRef.current = Math.max(targetRef.current, heartCountRef.current) + 1;
+    startTick();
+  }
+
+  // Scroll-to-fill: as the hero scrolls past the viewport, add hearts up to the cap
+  useEffect(() => {
+    let maxProgress = 0;
+    function onScroll() {
+      const hero = document.querySelector(".hero");
+      if (!hero) return;
+      const rect = hero.getBoundingClientRect();
+      const span = Math.max(1, rect.height * 0.7);
+      const progress = Math.max(0, Math.min(1, -rect.top / span));
+      if (progress <= maxProgress) return;
+      maxProgress = progress;
+      const target = SEED_HEARTS.length + Math.floor(progress * SCROLL_HEART_COUNT);
+      if (target > targetRef.current) {
+        targetRef.current = target;
+        startTick();
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="glass-stage" ref={stageRef} onClick={dropHeart} role="button" aria-label="Wirf ein Herz ins Glas">
+    <div className="glass-stage" ref={stageRef} onClick={bumpHeart} role="button" aria-label="Wirf ein Herz ins Glas">
       <div className="blob" />
       <img className="glass-img" src="assets/obendrauf-jar.png" alt="Obendrauf Glas" draggable="false" />
       <div className="glass-hearts">
@@ -52,10 +99,6 @@ function HeroGlass({ tone = "blue" }) {
             </svg>
           </div>
         ))}
-      </div>
-      <div className="hero-hint">
-        <svg width="36" height="22" viewBox="0 0 36 22"><path d="M 2 16 Q 12 4 28 6 M 28 6 L 24 2 M 28 6 L 26 11" stroke="#3a4a6a" strokeWidth="1.5" strokeLinecap="round" fill="none"/></svg>
-        Klick rein — wirf ein Herz ins Glas
       </div>
     </div>
   );
