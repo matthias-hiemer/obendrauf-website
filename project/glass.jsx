@@ -139,16 +139,16 @@ function HeroGlass({ tone = "blue" }) {
                 fill="none" stroke="url(#metal)" strokeWidth="2.2" strokeLinecap="round"/>
 
           {/* tilted glass lid hanging from the lever */}
-          <g transform="translate(100 18) rotate(-8)">
-            <ellipse cx="0" cy="6" rx="34" ry="3.5"
-                     fill="rgba(238,243,249,.5)" stroke="url(#rim)" strokeWidth="1.5"/>
-            <ellipse cx="0" cy="2" rx="32" ry="3"
-                     fill="rgba(238,243,249,.4)" stroke="url(#rim)" strokeWidth="1.5"/>
+          <g transform="translate(100 16) rotate(-8)">
+            <ellipse cx="0" cy="7" rx="56" ry="5"
+                     fill="rgba(238,243,249,.5)" stroke="url(#rim)" strokeWidth="1.8"/>
+            <ellipse cx="0" cy="2" rx="54" ry="4.5"
+                     fill="rgba(238,243,249,.4)" stroke="url(#rim)" strokeWidth="1.8"/>
             {/* lever bar attaching wires to lid */}
-            <rect x="-14" y="-3" width="28" height="6" rx="1.5"
+            <rect x="-16" y="-4" width="32" height="7" rx="1.8"
                   fill="url(#metal)" stroke="#3a4250" strokeWidth=".5"/>
-            <circle cx="-9" cy="0" r="1" fill="#3a4250"/>
-            <circle cx="9" cy="0" r="1" fill="#3a4250"/>
+            <circle cx="-10" cy="-.5" r="1.2" fill="#3a4250"/>
+            <circle cx="10" cy="-.5" r="1.2" fill="#3a4250"/>
           </g>
         </g>
 
