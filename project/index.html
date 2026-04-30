@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Obendrauf Stuttgart — Denn Teilen ist das wahre Haben</title>
 
+<link rel="preload" as="image" href="assets/obendrauf-jar.png" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -202,10 +203,14 @@
     object-fit: contain; z-index: 1; cursor: pointer;
     pointer-events: none;
     transform: translateY(25px);
+    opacity: 0; transition: opacity .35s ease-out;
   }
+  .glass-img.is-ready { opacity: 1; }
   .glass-hearts {
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    opacity: 0; transition: opacity .35s ease-out .15s;
   }
+  .glass-hearts.is-ready { opacity: 1; }
   .glass-heart {
     position: absolute;
     transition: top .55s cubic-bezier(.2,.8,.3,1.2),

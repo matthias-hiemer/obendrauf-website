@@ -17,6 +17,7 @@ function HeroGlass({ tone = "blue" }) {
   const [hearts, setHearts] = useState(() =>
     SEED_HEARTS.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: true, hue: i % 3 }))
   );
+  const [imgReady, setImgReady] = useState(false);
   const stageRef = useRef(null);
   const idRef = useRef(SEED_HEARTS.length);
   const heartCountRef = useRef(SEED_HEARTS.length);
@@ -85,9 +86,12 @@ function HeroGlass({ tone = "blue" }) {
   return (
     <div className="glass-stage" ref={stageRef} onClick={bumpHeart} role="button" aria-label="Wirf ein Herz ins Glas">
       <div className="blob" />
-      <img className="glass-img" src="assets/obendrauf-jar.png" alt="Obendrauf Glas" draggable="false" />
-      <div className="glass-hearts">
-        {hearts.map(c => (
+      <img className={"glass-img" + (imgReady ? " is-ready" : "")}
+           src="assets/obendrauf-jar.png" alt="Obendrauf Glas" draggable="false"
+           fetchpriority="high" decoding="async"
+           onLoad={() => setImgReady(true)} />
+      <div className={"glass-hearts" + (imgReady ? " is-ready" : "")}>
+        {imgReady && hearts.map(c => (
           <div key={c.id} className="glass-heart" style={{
             left: c.x + "%",
             top: c.settled ? c.y + "%" : "-10%",
