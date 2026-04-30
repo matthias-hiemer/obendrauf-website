@@ -15,7 +15,7 @@ const DROP_INTERVAL_MS = 140;
 
 function HeroGlass({ tone = "blue" }) {
   const [hearts, setHearts] = useState(() =>
-    SEED_HEARTS.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: true, hue: i % 3 }))
+    SEED_HEARTS.map((c, i) => ({ id: i, x: c.x, y: c.y, r: -15 + (i * 7) % 30, settled: false, hue: i % 3 }))
   );
   const [imgReady, setImgReady] = useState(false);
   const stageRef = useRef(null);
@@ -60,6 +60,21 @@ function HeroGlass({ tone = "blue" }) {
     targetRef.current = Math.max(targetRef.current, heartCountRef.current) + 1;
     startTick();
   }
+
+  // Drop the seed hearts in once the image is ready
+  useEffect(() => {
+    if (!imgReady) return;
+    setHearts(prev => {
+      prev.forEach((h, i) => {
+        if (!h.settled) {
+          setTimeout(() => {
+            setHearts(p => p.map(c => c.id === h.id ? { ...c, settled: true } : c));
+          }, 120 + i * 110);
+        }
+      });
+      return prev;
+    });
+  }, [imgReady]);
 
   // Scroll-to-fill: as the hero scrolls past the viewport, add hearts up to the cap
   useEffect(() => {
