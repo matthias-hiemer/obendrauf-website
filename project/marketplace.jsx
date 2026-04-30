@@ -39,7 +39,6 @@ function Marketplace() {
       </div>
 
       <div className="marketplace">
-        <DoodleBG />
         <style>{`
           @keyframes floatBubble {
             0%   { transform: translate(-50%, -50%) translateY(0px); }
