@@ -5,49 +5,72 @@ const I = window.React;
 
 const stroke = { fill: "none", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" };
 
-// Step illustrations
+// Shared mason-jar body so all three step icons share visual language
+const JarBody = ({ color }) => (
+  <g>
+    {/* body */}
+    <path d="M 48 55 L 48 100 Q 48 112 60 115 L 100 115 Q 112 112 112 100 L 112 55"
+      stroke={color} {...stroke} />
+    {/* shoulder */}
+    <path d="M 48 55 Q 48 50 54 49 L 106 49 Q 112 50 112 55"
+      stroke={color} {...stroke} />
+    {/* hinge anchors */}
+    <circle cx="50" cy="52" r="1.6" fill={color} />
+    <circle cx="110" cy="52" r="1.6" fill={color} />
+  </g>
+);
+
+// 1) Geben — coin falling into open jar
 const StepGive = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    {/* hand */}
-    <path d={"M 30 95 Q 40 70 60 70 L 95 70 Q 110 70 110 80 Q 110 90 95 90 L 80 90"}
-  stroke={color} {...stroke} />
-    {/* coin falling */}
-    <circle cx="100" cy="48" r="11" fill={accent} stroke="#b48a25" strokeWidth="1.5" />
-    <text x="100" y="53" textAnchor="middle" fontFamily="Fraunces" fontSize="14" fill="#4a3700" fontWeight="500">€</text>
-    <path d="M 100 24 Q 102 28 100 32" stroke={accent} strokeWidth="2" strokeLinecap="round" fill="none" opacity=".6" />
-    {/* glass */}
-    <path d="M 60 70 Q 60 110 75 115 L 105 115 Q 120 110 120 70" stroke={color} {...stroke} />
-    <path d="M 60 70 Q 90 64 120 70" stroke={color} {...stroke} />
+    {/* motion lines above coin */}
+    <path d="M 70 16 L 72 22 M 80 12 L 80 20 M 90 16 L 88 22"
+      stroke={accent} strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
+    {/* coin */}
+    <circle cx="80" cy="32" r="10" fill={accent} stroke="#b48a25" strokeWidth="1.4" />
+    <text x="80" y="36" textAnchor="middle" fontFamily="Fraunces" fontSize="13"
+      fill="#4a3700" fontWeight="500">€</text>
+    {/* jar opening (open) */}
+    <ellipse cx="80" cy="49" rx="32" ry="3.5" fill="none" stroke={color} {...stroke} />
+    <JarBody color={color} />
   </svg>;
 
 
+// 2) Warten — closed jar with hearts settled inside
 const StepShare = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    {/* two hearts/people connected */}
-    <circle cx="55" cy="55" r="14" stroke={color} {...stroke} />
-    <path d="M 42 90 Q 42 72 55 72 Q 68 72 68 90" stroke={color} {...stroke} />
-    <circle cx="105" cy="55" r="14" stroke={color} {...stroke} />
-    <path d="M 92 90 Q 92 72 105 72 Q 118 72 118 90" stroke={color} {...stroke} />
-    {/* arrow / heart between */}
-    <path d="M 70 55 Q 80 40 90 55" stroke={accent} strokeWidth="2.6" fill="none" strokeLinecap="round" />
-    <path d="M 78 49 L 80 47 M 80 47 L 82 49" stroke={accent} strokeWidth="2.6" strokeLinecap="round" fill="none" />
-    {/* heart between */}
-    <path d="M 80 102 q -5 -6 0 -10 q 5 -4 5 4 q 5 -8 5 -4 q 5 6 0 10 q -5 6 -10 0z"
-  fill={accent} opacity=".85" />
+    {/* clamp wires */}
+    <path d="M 50 52 Q 44 36 56 28 L 80 26"
+      stroke={color} strokeWidth="1.8" strokeLinecap="round" fill="none" />
+    <path d="M 110 52 Q 116 36 104 28 L 80 26"
+      stroke={color} strokeWidth="1.8" strokeLinecap="round" fill="none" />
+    {/* lid (closed) */}
+    <ellipse cx="80" cy="34" rx="26" ry="3" fill="none" stroke={color} {...stroke} />
+    <ellipse cx="80" cy="44" rx="30" ry="3.5" fill="none" stroke={color} {...stroke} />
+    <JarBody color={color} />
+    {/* hearts settled inside */}
+    <path d="M 65 92 q -4 -4 -7 0 q -3 4 7 10 q 10 -6 7 -10 q -3 -4 -7 0 z"
+      fill={accent} opacity=".85" />
+    <path d="M 88 100 q -4 -4 -7 0 q -3 4 7 10 q 10 -6 7 -10 q -3 -4 -7 0 z"
+      fill={color} opacity=".75" />
+    <path d="M 76 84 q -4 -4 -7 0 q -3 4 7 10 q 10 -6 7 -10 q -3 -4 -7 0 z"
+      fill={accent} opacity=".55" />
   </svg>;
 
 
+// 3) Nehmen — coin rising out of open jar
 const StepTake = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    {/* glass */}
-    <path d="M 50 40 Q 50 105 70 110 L 100 110 Q 120 105 120 40" stroke={color} {...stroke} />
-    <path d="M 50 40 Q 85 32 120 40" stroke={color} {...stroke} />
-    {/* hand reaching in */}
-    <path d="M 130 80 Q 110 80 100 70 Q 95 65 90 70 Q 85 75 90 80 L 90 95"
-  stroke={color} {...stroke} />
-    {/* sparkle */}
-    <circle cx="85" cy="60" r="4" fill={accent} />
-    <path d="M 75 75 l 2 2 M 80 70 l -1 -3" stroke={accent} strokeWidth="2" strokeLinecap="round" />
+    {/* motion lines below coin (rising) */}
+    <path d="M 70 44 L 72 38 M 80 48 L 80 40 M 90 44 L 88 38"
+      stroke={accent} strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
+    {/* coin */}
+    <circle cx="80" cy="22" r="10" fill={accent} stroke="#b48a25" strokeWidth="1.4" />
+    <text x="80" y="26" textAnchor="middle" fontFamily="Fraunces" fontSize="13"
+      fill="#4a3700" fontWeight="500">€</text>
+    {/* jar opening (open) */}
+    <ellipse cx="80" cy="49" rx="32" ry="3.5" fill="none" stroke={color} {...stroke} />
+    <JarBody color={color} />
   </svg>;
 
 
