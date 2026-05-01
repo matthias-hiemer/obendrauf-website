@@ -108,7 +108,6 @@ function Hero({ showHand }) {
     <header className="hero">
       <div className="container hero-grid">
         <div>
-          <span className="eyebrow"><span className="dot" />Initiative aus Stuttgart · seit 2015</span>
           <h1 className="hero-title display">
             Denn <em>Teilen</em><br />
             ist das wahre <span className="accent">Haben</span>.
