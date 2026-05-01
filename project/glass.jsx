@@ -108,8 +108,8 @@ function HeroGlass({ tone = "blue" }) {
       <div className={"glass-hearts" + (imgReady ? " is-ready" : "")}>
         {imgReady && hearts.map(c => (
           <div key={c.id} className="glass-heart" style={{
-            left: c.x + "%",
-            top: c.settled ? c.y + "%" : "24%",
+            left: (c.settled ? c.x : 57) + "%",
+            top: (c.settled ? c.y : 32) + "%",
             transform: `translate(-50%, -50%) rotate(${c.r}deg)`,
             opacity: c.settled ? 0.75 : 0.45,
           }}>
