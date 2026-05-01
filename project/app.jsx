@@ -165,25 +165,25 @@ function SectionWie() {
       <div className="container">
         <div className="sec-kicker hand">So einfach geht's</div>
         <h2 className="sec-title">Drei Bewegungen,<br />ein offenes Glas.</h2>
-        <p className="sec-lede">Inspiriert vom italienischen <em>caffè sospeso</em> — aber für vieles mehr als nur Kaffee.</p>
+        <p className="sec-lede">Inspiriert vom italienischen <em>caffè sospeso</em> — aber für vieles mehr als nur Kaffee. Beide Seiten sind willkommen: geben, wenn man kann — nehmen, wenn man's braucht.</p>
         <div className="steps">
           <div className="step">
             <div className="num">01</div>
             <div className="ill"><StepGive color="var(--blue-deep)" accent="#f5c453" /></div>
-            <h3>Du zahlst.</h3>
-            <p>An der Kasse legst du etwas obendrauf — einen Euro, fünf, was du grad übrig hast. Direkt ins Glas.</p>
+            <h3>Geben.</h3>
+            <p>Wer was übrig hat, legt's an der Kasse obendrauf — einen Euro, fünf, was grad geht. Direkt ins Glas.</p>
           </div>
           <div className="step">
             <div className="num">02</div>
             <div className="ill"><StepShare color="var(--blue-deep)" accent="#f5c453" /></div>
-            <h3>Es wartet.</h3>
-            <p>Dein Beitrag bleibt im Laden. Sichtbar im Glas. Ohne Tabelle, ohne Ticker — einfach da.</p>
+            <h3>Warten.</h3>
+            <p>Der Beitrag bleibt im Laden. Sichtbar im Glas. Ohne Tabelle, ohne Ticker — einfach da.</p>
           </div>
           <div className="step">
             <div className="num">03</div>
             <div className="ill"><StepTake color="var(--blue-deep)" accent="#f5c453" /></div>
-            <h3>Jemand nimmt es mit.</h3>
-            <p>Wer's grad braucht, fragt einfach. Kein Antrag, kein Beweis. Nur ein „Ich nehm einen Obendrauf."</p>
+            <h3>Nehmen.</h3>
+            <p>Wer's grad braucht, sagt's an der Kasse. Kein Antrag, kein Beweis. Nur ein „Ich nehm einen Obendrauf."</p>
           </div>
         </div>
       </div>
