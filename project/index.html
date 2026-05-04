@@ -205,13 +205,14 @@
     position: relative; width: 100%; height: 100%;
     object-fit: contain; z-index: 1; cursor: pointer;
     pointer-events: none;
-    transform: translateY(25px);
+    transform: translate(-3.5%, 25px);
     opacity: 0; transition: opacity .35s ease-out;
   }
   .glass-img.is-ready { opacity: 1; }
   .glass-hearts {
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
     opacity: 0; transition: opacity .35s ease-out .15s;
+    transform: translateX(-3.5%);
   }
   .glass-hearts.is-ready { opacity: 1; }
   .glass-heart {
