@@ -1,4 +1,4 @@
-// Hand-drawn-style illustrations — simple, warm, no AI-slop
+// Hand-drawn-style illustrations - simple, warm, no AI-slop
 // Strokes are lightweight; rounded line caps; slight wobble for warmth.
 
 const I = window.React;
@@ -20,7 +20,7 @@ const JarBody = ({ color }) => (
   </g>
 );
 
-// 1) Geben — coin falling into open jar
+// 1) Geben - coin falling into open jar
 const StepGive = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
     {/* motion lines above coin */}
@@ -36,7 +36,7 @@ const StepGive = ({ color = "#2a5fae", accent = "#f5c453" }) =>
   </svg>;
 
 
-// 2) Warten — closed jar with hearts settled inside
+// 2) Warten - closed jar with hearts settled inside
 const StepShare = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
     {/* clamp wires */}
@@ -58,7 +58,7 @@ const StepShare = ({ color = "#2a5fae", accent = "#f5c453" }) =>
   </svg>;
 
 
-// 3) Nehmen — coin rising out of open jar
+// 3) Nehmen - coin rising out of open jar
 const StepTake = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
     {/* motion lines below coin (rising) */}

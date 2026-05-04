@@ -1,4 +1,4 @@
-// Marketplace — floating organic bubbles, filterable by Bezirk, click for detail
+// Marketplace - floating organic bubbles, filterable by Bezirk, click for detail
 const { useState, useMemo, useEffect } = window.React;
 
 function Marketplace() {
@@ -106,7 +106,7 @@ function Marketplace() {
       </div>
 
       <div style={{ marginTop: 16, display: "flex", gap: 18, flexWrap: "wrap", color: "var(--muted)", fontSize: 13.5 }}>
-        <span>Tipp: Klick auf eine Blase für Details — auf einen Stadtteil zum Filtern.</span>
+        <span>Tipp: Klick auf eine Blase für Details - auf einen Stadtteil zum Filtern.</span>
       </div>
     </div>
   );

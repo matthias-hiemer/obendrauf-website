@@ -1,4 +1,4 @@
-// Partner data, scraped from obendrauf-stuttgart.de — Stand Oktober 2025
+// Partner data, scraped from obendrauf-stuttgart.de - Stand Oktober 2025
 const PARTNERS = [
   // SÜD
   { name: "Begegnungsstätte Altes Feuerwehrhaus", short: "Altes Feuerwehrhaus", initials: "AF", offer: "Tagesessen & Getränke, Kursgebühren", addr: "Möhringer Str. 56, 70199 Stuttgart", bezirk: "Süd", photo: "assets/feuerwehrhaus.jpg" },
@@ -45,7 +45,7 @@ const BEZIRKE = [
   { id: "Waiblingen",label: "Waiblingen" },
 ];
 
-// Color per Bezirk — all warm blues/blends, harmonised
+// Color per Bezirk - all warm blues/blends, harmonised
 const BEZIRK_COLOR = {
   "Süd":        "#4a86d6",
   "West":       "#6aa2c8",

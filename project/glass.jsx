@@ -1,4 +1,4 @@
-// Hero Glass — Einmachglas (mason jar) with clamp lid, fills with HEARTS on click
+// Hero Glass - Einmachglas (mason jar) with clamp lid, fills with HEARTS on click
 const { useEffect, useRef, useState } = window.React;
 
 // Drop zone (% within the jar image): horizontal x, vertical y, bottom-up stack
@@ -124,7 +124,7 @@ function HeroGlass({ tone = "blue" }) {
 }
 
 function Heart({ hue = 0 }) {
-  // Three warm heart variants — all in brand-friendly tones
+  // Three warm heart variants - all in brand-friendly tones
   const palettes = [
     { fill: "#6db3cc", stroke: "#4089b4" },   // lighter teal-blue
     { fill: "#4089b4", stroke: "#2d6a92" },   // Obendrauf blue
@@ -133,7 +133,7 @@ function Heart({ hue = 0 }) {
   const p = palettes[hue] || palettes[0];
   return (
     <g>
-      {/* heart path centred at 0,0 — width ~14 */}
+      {/* heart path centred at 0,0 - width ~14 */}
       <path d="M 0 -3 C -3 -7, -8 -7, -8 -2 C -8 3, -2 7, 0 9 C 2 7, 8 3, 8 -2 C 8 -7, 3 -7, 0 -3 Z"
             fill={p.fill} stroke={p.stroke} strokeWidth=".6"/>
       {/* shine */}

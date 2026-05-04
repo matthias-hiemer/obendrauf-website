@@ -147,7 +147,7 @@ function SectionIdee() {
           <span style={{ color: "var(--blue-deep)" }}>Stuttgart hat genug zu teilen.</span></h2>
         <p className="sec-lede" style={{ fontSize: 19 }}>
           Auch in einer reichen Stadt gibt es Menschen, die nicht wissen, wie sie über die Runden kommen.
-          OBENDRAUF schafft eine niederschwellige Möglichkeit, sich gegenseitig zu unterstützen — ganz selbstverständlich, mitten im Stadtleben.
+          OBENDRAUF schafft eine niederschwellige Möglichkeit, sich gegenseitig zu unterstützen - ganz selbstverständlich, mitten im Stadtleben.
         </p>
         <p style={{ fontSize: 17, color: "var(--ink-soft)", maxWidth: 720, marginTop: 0 }}>
           Wir trennen nicht zwischen Gebenden und Nehmenden. Heute wirfst du was ins Glas, morgen holst du dir vielleicht einen Kaffee daraus.
@@ -165,19 +165,19 @@ function SectionWie() {
       <div className="container">
         <div className="sec-kicker hand">So einfach geht's</div>
         <h2 className="sec-title">Drei Bewegungen,<br />ein offenes Glas.</h2>
-        <p className="sec-lede">Inspiriert vom italienischen <em>caffè sospeso</em> — aber für vieles mehr als nur Kaffee. Beide Seiten sind willkommen: geben, wenn man kann — nehmen, wenn man's braucht.</p>
+        <p className="sec-lede">Inspiriert vom italienischen <em>caffè sospeso</em> - aber für vieles mehr als nur Kaffee. Beide Seiten sind willkommen: geben, wenn man kann - nehmen, wenn man's braucht.</p>
         <div className="steps">
           <div className="step">
             <div className="num">01</div>
             <div className="ill"><StepGive color="var(--blue-deep)" accent="#f5c453" /></div>
             <h3>Geben.</h3>
-            <p>Wer was übrig hat, legt's an der Kasse obendrauf — einen Euro, fünf, was grad geht. Direkt ins Glas.</p>
+            <p>Wer was übrig hat, legt's an der Kasse obendrauf - einen Euro, fünf, was grad geht. Direkt ins Glas.</p>
           </div>
           <div className="step">
             <div className="num">02</div>
             <div className="ill"><StepShare color="var(--blue-deep)" accent="#f5c453" /></div>
             <h3>Warten.</h3>
-            <p>Der Beitrag bleibt im Laden. Sichtbar im Glas. Ohne Tabelle, ohne Ticker — einfach da.</p>
+            <p>Der Beitrag bleibt im Laden. Sichtbar im Glas. Ohne Tabelle, ohne Ticker - einfach da.</p>
           </div>
           <div className="step">
             <div className="num">03</div>
@@ -222,7 +222,7 @@ function SectionStimme() {
           <div className="sec-kicker hand">Stimme aus der Stadt</div>
           <p className="quote-text">
             „Manchmal kommt jemand rein, schaut aufs Glas und sagt:
-            <em> Ich nehm einen Obendrauf.</em> Dann gibt's einen Kaffee — und ein Lächeln.
+            <em> Ich nehm einen Obendrauf.</em> Dann gibt's einen Kaffee - und ein Lächeln.
             Mehr braucht's nicht."
           </p>
           <div className="quote-author">
@@ -250,7 +250,7 @@ function SectionPartner() {
       <div className="container">
         <div className="sec-kicker hand">Die Gesichter der Stadt</div>
         <h2 className="sec-title">Hier gibt's was obendrauf.</h2>
-        <p className="sec-lede">22 engagierte Stuttgarter Geschäfte, Cafés und Kulturorte — quer durch die Stadtteile. Klick dich durch.</p>
+        <p className="sec-lede">22 engagierte Stuttgarter Geschäfte, Cafés und Kulturorte - quer durch die Stadtteile. Klick dich durch.</p>
         <Marketplace />
       </div>
     </section>);
@@ -273,7 +273,7 @@ function SectionFinanzen() {
             <h2 className="sec-title">Werbemittel,<br />Aktionstage,<br />echte Wirkung.</h2>
           </div>
           <p style={{ fontSize: 17, color: "var(--ink-soft)", maxWidth: 460 }}>
-            Die Einladungen vor Ort werden von Bürger:innen unserer Stadt gespendet — direkt im Glas.
+            Die Einladungen vor Ort werden von Bürger:innen unserer Stadt gespendet - direkt im Glas.
             Der <b>Verein selbst</b> braucht zusätzlich Unterstützung für Plakate, Gläser, den Aufbau neuer Partnerschaften und für Aktionen im öffentlichen Raum.
           </p>
         </div>
@@ -281,7 +281,7 @@ function SectionFinanzen() {
         <div className="donate-grid" id="mitmachen">
           <div className="donate-card featured">
             <h3>Per Überweisung</h3>
-            <p>Spendenbescheinigung gerne — sag einfach bei der Überweisung Bescheid.</p>
+            <p>Spendenbescheinigung gerne - sag einfach bei der Überweisung Bescheid.</p>
             <div className="iban-label">IBAN · Obendrauf e.V.</div>
             <div className="iban">
               <span>DE64 6009 0100 0789 2920 09</span>
@@ -327,7 +327,7 @@ function SectionFinanzen() {
 }
 
 function QRPlaceholder() {
-  // Decorative QR-style square — not a real code
+  // Decorative QR-style square - not a real code
   const cells = [];
   const seed = (i, j) => (i * 7 + j * 13 + i * j) % 5 > 1;
   for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) {
@@ -356,7 +356,7 @@ function Footer() {
           <div>
             <img src="assets/obendrauf-logo.png" alt="Obendrauf" style={{ height: 64, width: "auto", display: "block", marginBottom: 16 }} />
             <p style={{ maxWidth: 360, fontSize: 14, lineHeight: 1.6, marginTop: 0 }}>
-              Denn Teilen ist das wahre Haben. Eine Initiative für selbstverständliche Nachbarschaft in Stuttgart und der Region — seit 2015.
+              Denn Teilen ist das wahre Haben. Eine Initiative für selbstverständliche Nachbarschaft in Stuttgart und der Region - seit 2015.
             </p>
           </div>
           <div>
