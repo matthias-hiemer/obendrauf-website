@@ -110,7 +110,7 @@ function Hero({ showHand }) {
         <div>
           <h1 className="hero-title display">
             Denn <em>Teilen</em><br />
-            ist das wahre Haben.
+            ist das wahre <em>Haben</em>.
           </h1>
           <p className="hero-lede">
             Bei deinem nächsten Kaffee, Schnitt oder Yogakurs: wirf einfach was ins Glas. Jemand anderes bekommt den{" "}

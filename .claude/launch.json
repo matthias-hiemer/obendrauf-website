@@ -4,7 +4,7 @@
     {
       "name": "obendrauf",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8000"],
+      "runtimeArgs": ["../.claude/serve-nocache.py", "8000"],
       "cwd": "project",
       "port": 8000
     }
