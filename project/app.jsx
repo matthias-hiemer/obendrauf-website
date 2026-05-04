@@ -128,7 +128,7 @@ function Hero({ showHand }) {
           <div className="hero-meta">
             <div><b>22</b> Geschäfte machen mit</div>
             <div><b>7</b> Stadtteile in Stuttgart &amp; Region</div>
-            <div><b>seit 2021</b> auf Augenhöhe</div>
+            <div><b>seit 2015</b> auf Augenhöhe</div>
           </div>
         </div>
         <HeroGlass />
