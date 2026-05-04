@@ -5,73 +5,10 @@ const I = window.React;
 
 const stroke = { fill: "none", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" };
 
-// Shared open mason-jar body for the three step icons
-const JarBody = ({ color }) => (
-  <g>
-    {/* opening rim */}
-    <ellipse cx="80" cy="62" rx="28" ry="3" fill="none" stroke={color} {...stroke} />
-    {/* body */}
-    <path d="M 52 62 L 52 102 Q 52 114 64 117 L 96 117 Q 108 114 108 102 L 108 62"
-      stroke={color} {...stroke} />
-  </g>
-);
-
-// Heart shape, centered at given x,y
-const HeartShape = ({ x, y, size = 6, fill, opacity = 1 }) => (
-  <path d={`M ${x} ${y - size * 0.3} c ${-size * 0.5} ${-size}, ${-size * 1.4} ${-size * 0.7}, ${-size * 1.4} ${size * 0.1} c 0 ${size * 0.7}, ${size * 0.6} ${size * 0.9}, ${size * 1.4} ${size * 1.5} c ${size * 0.8} ${-size * 0.6}, ${size * 1.4} ${-size * 0.8}, ${size * 1.4} ${-size * 1.5} c 0 ${-size * 0.8}, ${-size * 0.9} ${-size * 1.1}, ${-size * 1.4} ${-size * 0.1} z`}
-    fill={fill} opacity={opacity} />
-);
-
-// Hand reaching down from upper-left, fingertips at ~(56, 60) holding a heart.
-// `flip` mirrors horizontally for the Nehmen icon (hand from upper-right).
-const HandHolding = ({ color, flip = false }) => (
-  <g transform={flip ? "translate(160 0) scale(-1 1)" : undefined}>
-    {/* hand silhouette: wrist top-left, sweeps down-right to fingertip, back along palm */}
-    <path d="M 8 8 L 18 14 Q 32 20 44 30 Q 54 40 56 50 Q 56 58 50 60 Q 44 60 38 56 Q 28 50 20 40 Q 12 28 8 18 Z"
-      fill="rgba(255,255,255,.65)" stroke={color} {...stroke} />
-    {/* thumb crease */}
-    <path d="M 24 30 Q 32 40 38 48"
-      stroke={color} strokeWidth="1.6" strokeLinecap="round" fill="none" opacity=".7" />
-    {/* knuckle hint between index and middle */}
-    <path d="M 44 42 Q 48 48 46 54"
-      stroke={color} strokeWidth="1.6" strokeLinecap="round" fill="none" opacity=".7" />
-  </g>
-);
-
-// 1) Geben - hand drops a heart into open jar
-const StepGive = ({ color = "#2a5fae", accent = "#f5c453" }) =>
-<svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    <HandHolding color={color} />
-    {/* heart held between fingertips, just above the jar opening */}
-    <HeartShape x={56} y={62} size={6} fill={accent} />
-    <JarBody color={color} />
-    {/* a couple of hearts already inside */}
-    <HeartShape x={70} y={102} size={5} fill={accent} opacity={.7} />
-    <HeartShape x={88} y={106} size={5} fill={accent} opacity={.85} />
-  </svg>;
-
-
-// 2) Warten - just the open jar with hearts settled inside
-const StepShare = ({ color = "#2a5fae", accent = "#f5c453" }) =>
-<svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    <JarBody color={color} />
-    {/* hearts settled */}
-    <HeartShape x={68} y={100} size={5.5} fill={accent} opacity={.8} />
-    <HeartShape x={86} y={104} size={5.5} fill={accent} opacity={.95} />
-    <HeartShape x={78} y={92} size={5} fill={accent} opacity={.65} />
-  </svg>;
-
-
-// 3) Nehmen - hand reaching down lifts a heart out
-const StepTake = ({ color = "#2a5fae", accent = "#f5c453" }) =>
-<svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    <HandHolding color={color} flip={true} />
-    {/* heart in the hand's grip, just at the jar mouth */}
-    <HeartShape x={104} y={62} size={6} fill={accent} />
-    <JarBody color={color} />
-    {/* one heart still inside */}
-    <HeartShape x={76} y={104} size={5} fill={accent} opacity={.7} />
-  </svg>;
+// Step illustrations - PNG assets, normalised via CSS
+const StepGive = () => <img className="step-img" src="assets/step-give.png" alt="" aria-hidden="true" />;
+const StepShare = () => <img className="step-img" src="assets/step-wait.png" alt="" aria-hidden="true" />;
+const StepTake = () => <img className="step-img" src="assets/step-take.png" alt="" aria-hidden="true" />;
 
 
 // Gift category icons
