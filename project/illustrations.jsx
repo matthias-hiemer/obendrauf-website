@@ -5,72 +5,75 @@ const I = window.React;
 
 const stroke = { fill: "none", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" };
 
-// Shared mason-jar body so all three step icons share visual language
+// Shared open mason-jar body for the three step icons
 const JarBody = ({ color }) => (
   <g>
+    {/* opening rim */}
+    <ellipse cx="80" cy="62" rx="28" ry="3" fill="none" stroke={color} {...stroke} />
     {/* body */}
-    <path d="M 48 55 L 48 100 Q 48 112 60 115 L 100 115 Q 112 112 112 100 L 112 55"
+    <path d="M 52 62 L 52 102 Q 52 114 64 117 L 96 117 Q 108 114 108 102 L 108 62"
       stroke={color} {...stroke} />
-    {/* shoulder */}
-    <path d="M 48 55 Q 48 50 54 49 L 106 49 Q 112 50 112 55"
-      stroke={color} {...stroke} />
-    {/* hinge anchors */}
-    <circle cx="50" cy="52" r="1.6" fill={color} />
-    <circle cx="110" cy="52" r="1.6" fill={color} />
   </g>
 );
 
-// 1) Geben - coin falling into open jar
+// Heart shape, centered at given x,y
+const HeartShape = ({ x, y, size = 6, fill, opacity = 1 }) => (
+  <path d={`M ${x} ${y - size * 0.3} c ${-size * 0.5} ${-size}, ${-size * 1.4} ${-size * 0.7}, ${-size * 1.4} ${size * 0.1} c 0 ${size * 0.7}, ${size * 0.6} ${size * 0.9}, ${size * 1.4} ${size * 1.5} c ${size * 0.8} ${-size * 0.6}, ${size * 1.4} ${-size * 0.8}, ${size * 1.4} ${-size * 1.5} c 0 ${-size * 0.8}, ${-size * 0.9} ${-size * 1.1}, ${-size * 1.4} ${-size * 0.1} z`}
+    fill={fill} opacity={opacity} />
+);
+
+// Hand reaching down from above, fingertips holding/grabbing a heart at fingerX,fingerY
+// `flip` mirrors the hand horizontally for the Nehmen icon
+const HandHolding = ({ color, flip = false }) => (
+  <g transform={flip ? "translate(160 0) scale(-1 1)" : undefined}>
+    {/* wrist + back of hand */}
+    <path d="M 14 12 Q 26 14 38 22 Q 52 32 60 46"
+      stroke={color} {...stroke} />
+    {/* palm curve to thumb */}
+    <path d="M 14 12 Q 18 22 24 30 Q 32 40 44 50"
+      stroke={color} {...stroke} />
+    {/* index finger curving down */}
+    <path d="M 60 46 Q 64 52 60 58"
+      stroke={color} {...stroke} />
+    {/* thumb */}
+    <path d="M 44 50 Q 50 54 54 60"
+      stroke={color} {...stroke} />
+  </g>
+);
+
+// 1) Geben - hand drops a heart into open jar
 const StepGive = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    {/* motion lines above coin */}
-    <path d="M 70 16 L 72 22 M 80 12 L 80 20 M 90 16 L 88 22"
-      stroke={accent} strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
-    {/* coin */}
-    <circle cx="80" cy="32" r="10" fill={accent} stroke="#b48a25" strokeWidth="1.4" />
-    <text x="80" y="36" textAnchor="middle" fontFamily="Fraunces" fontSize="13"
-      fill="#4a3700" fontWeight="500">€</text>
-    {/* jar opening (open) */}
-    <ellipse cx="80" cy="49" rx="32" ry="3.5" fill="none" stroke={color} {...stroke} />
+    <HandHolding color={color} />
+    {/* heart held between fingertips, just above the jar opening */}
+    <HeartShape x={56} y={62} size={6} fill={accent} />
     <JarBody color={color} />
+    {/* a couple of hearts already inside */}
+    <HeartShape x={70} y={102} size={5} fill={accent} opacity={.7} />
+    <HeartShape x={88} y={106} size={5} fill={accent} opacity={.85} />
   </svg>;
 
 
-// 2) Warten - closed jar with hearts settled inside
+// 2) Warten - just the open jar with hearts settled inside
 const StepShare = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    {/* clamp wires */}
-    <path d="M 50 52 Q 44 36 56 28 L 80 26"
-      stroke={color} strokeWidth="1.8" strokeLinecap="round" fill="none" />
-    <path d="M 110 52 Q 116 36 104 28 L 80 26"
-      stroke={color} strokeWidth="1.8" strokeLinecap="round" fill="none" />
-    {/* lid (closed) */}
-    <ellipse cx="80" cy="34" rx="26" ry="3" fill="none" stroke={color} {...stroke} />
-    <ellipse cx="80" cy="44" rx="30" ry="3.5" fill="none" stroke={color} {...stroke} />
     <JarBody color={color} />
-    {/* hearts settled inside */}
-    <path d="M 65 92 q -4 -4 -7 0 q -3 4 7 10 q 10 -6 7 -10 q -3 -4 -7 0 z"
-      fill={accent} opacity=".85" />
-    <path d="M 88 100 q -4 -4 -7 0 q -3 4 7 10 q 10 -6 7 -10 q -3 -4 -7 0 z"
-      fill={color} opacity=".75" />
-    <path d="M 76 84 q -4 -4 -7 0 q -3 4 7 10 q 10 -6 7 -10 q -3 -4 -7 0 z"
-      fill={accent} opacity=".55" />
+    {/* hearts settled */}
+    <HeartShape x={68} y={100} size={5.5} fill={accent} opacity={.8} />
+    <HeartShape x={86} y={104} size={5.5} fill={accent} opacity={.95} />
+    <HeartShape x={78} y={92} size={5} fill={accent} opacity={.65} />
   </svg>;
 
 
-// 3) Nehmen - coin rising out of open jar
+// 3) Nehmen - hand reaching down lifts a heart out
 const StepTake = ({ color = "#2a5fae", accent = "#f5c453" }) =>
 <svg viewBox="0 0 160 130" width="100%" height="100%" aria-hidden="true">
-    {/* motion lines below coin (rising) */}
-    <path d="M 70 44 L 72 38 M 80 48 L 80 40 M 90 44 L 88 38"
-      stroke={accent} strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
-    {/* coin */}
-    <circle cx="80" cy="22" r="10" fill={accent} stroke="#b48a25" strokeWidth="1.4" />
-    <text x="80" y="26" textAnchor="middle" fontFamily="Fraunces" fontSize="13"
-      fill="#4a3700" fontWeight="500">€</text>
-    {/* jar opening (open) */}
-    <ellipse cx="80" cy="49" rx="32" ry="3.5" fill="none" stroke={color} {...stroke} />
+    <HandHolding color={color} flip={true} />
+    {/* heart in the hand's grip, just at the jar mouth */}
+    <HeartShape x={104} y={62} size={6} fill={accent} />
     <JarBody color={color} />
+    {/* one heart still inside */}
+    <HeartShape x={76} y={104} size={5} fill={accent} opacity={.7} />
   </svg>;
 
 
