@@ -22,22 +22,19 @@ const HeartShape = ({ x, y, size = 6, fill, opacity = 1 }) => (
     fill={fill} opacity={opacity} />
 );
 
-// Hand reaching down from above, fingertips holding/grabbing a heart at fingerX,fingerY
-// `flip` mirrors the hand horizontally for the Nehmen icon
+// Hand reaching down from upper-left, fingertips at ~(56, 60) holding a heart.
+// `flip` mirrors horizontally for the Nehmen icon (hand from upper-right).
 const HandHolding = ({ color, flip = false }) => (
   <g transform={flip ? "translate(160 0) scale(-1 1)" : undefined}>
-    {/* wrist + back of hand */}
-    <path d="M 14 12 Q 26 14 38 22 Q 52 32 60 46"
-      stroke={color} {...stroke} />
-    {/* palm curve to thumb */}
-    <path d="M 14 12 Q 18 22 24 30 Q 32 40 44 50"
-      stroke={color} {...stroke} />
-    {/* index finger curving down */}
-    <path d="M 60 46 Q 64 52 60 58"
-      stroke={color} {...stroke} />
-    {/* thumb */}
-    <path d="M 44 50 Q 50 54 54 60"
-      stroke={color} {...stroke} />
+    {/* hand silhouette: wrist top-left, sweeps down-right to fingertip, back along palm */}
+    <path d="M 8 8 L 18 14 Q 32 20 44 30 Q 54 40 56 50 Q 56 58 50 60 Q 44 60 38 56 Q 28 50 20 40 Q 12 28 8 18 Z"
+      fill="rgba(255,255,255,.65)" stroke={color} {...stroke} />
+    {/* thumb crease */}
+    <path d="M 24 30 Q 32 40 38 48"
+      stroke={color} strokeWidth="1.6" strokeLinecap="round" fill="none" opacity=".7" />
+    {/* knuckle hint between index and middle */}
+    <path d="M 44 42 Q 48 48 46 54"
+      stroke={color} strokeWidth="1.6" strokeLinecap="round" fill="none" opacity=".7" />
   </g>
 );
 
