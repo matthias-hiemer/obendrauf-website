@@ -310,8 +310,8 @@ function SectionFinanzen() {
 
         <div style={{ marginTop: 48, padding: 28, borderRadius: 24, background: "var(--bg)", border: "0.5px solid var(--line-soft)",
           display: "grid", gridTemplateColumns: "auto 1fr", gap: 22, alignItems: "center" }}>
-          <div style={{ width: 84, height: 84, borderRadius: 16, background: "white", display: "grid", placeItems: "center", border: "0.5px solid var(--line-soft)" }}>
-            <QRPlaceholder />
+          <div style={{ width: 84, height: 84, borderRadius: 16, background: "white", display: "grid", placeItems: "center", border: "0.5px solid var(--line-soft)", overflow: "hidden" }}>
+            <img src="assets/app_qrcode.png" alt="QR-Code zur Obendrauf-App" width="76" height="76" style={{ display: "block" }} />
           </div>
           <div>
             <div style={{ fontFamily: "Fraunces", fontWeight: 500, fontSize: 19, marginBottom: 4 }}>Obendrauf-App</div>
